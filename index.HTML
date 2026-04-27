@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHENXI XIE // PORTFOLIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: rgba(20, 20, 20, 0.8);
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff00ff;
+            --rutgers-scarlet: #cc0033;
+            --text: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Roboto Mono', monospace;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2000;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--neon-cyan);
+            background: rgba(0,0,0,0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .status-dot {
+            height: 10px;
+            width: 10px;
+            background-color: #0f0;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #0f0;
+            margin-right: 10px;
+        }
+
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid var(--rutgers-scarlet);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 10px;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon-cyan);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--rutgers-scarlet);
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section {
+            padding: 80px 10%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-cyan);
+            padding: 30px;
+            position: relative;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--neon-cyan);
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .skill-bar {
+            width: 100%;
+            background: #222;
+            height: 10px;
+            margin: 10px 0 20px;
+            border: 1px solid var(--neon-magenta);
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--neon-magenta);
+            box-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid var(--neon-cyan);
+            background: #000;
+        }
+
+        .btn {
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 10px 20px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="status-dot"></span> SYSTEM_ACTIVE: CHENXI_XIE
+        </div>
+        <nav>
+            <span style="color: var(--neon-magenta);">[ RUTGERS_UNIV_NODE ]</span>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>CHENXI XIE</h1>
+        <p>>_ UNDERGRADUATE @ RUTGERS UNIVERSITY</p>
+        <div style="margin-top: 20px; color: #888;">LOCATION: NEW BRUNSWICK // PORT: 8080</div>
+    </section>
+
+    <section class="section">
+        <h2 style="color: var(--neon-cyan); margin-bottom: 30px; font-family: 'Orbitron';">// CORE_OBJECTIVES</h2>
+        <div class="card">
+            <p>I am a developer and researcher at Rutgers University, focused on bridging the gap between human intuition and machine intelligence. Currently exploring high-load systems and futuristic UI architectures.</p>
+        </div>
+    </section>
+
+    <section class="section" style="background: rgba(204, 0, 51, 0.05);">
+        <h2 style="color: var(--rutgers-scarlet); margin-bottom: 30px; font-family: 'Orbitron';">// RECENT_DEPLOYMENTS</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>PROJECT_NEURAL_STORM</h3>
+                <p>A decentralized AI processing layer optimized for low-latency edge computing. Node-based architecture.</p>
+                <a href="#" class="btn">ACCESS_DATA</a>
+            </div>
+            <div class="card">
+                <h3>CYBER_DASH_OS</h3>
+                <p>Custom kernel-level dashboard for real-time monitoring of campus network traffic patterns.</p>
+                <a href="#" class="btn">ACCESS_DATA</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 style="color: var(--neon-magenta); margin-bottom: 30px; font-family: 'Orbitron';">// HARDWARE_LOADOUT</h2>
+        <p>Python / C++</p>
+        <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+        <p>Full-Stack Development</p>
+        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+        <p>Neural Networks</p>
+        <div class="skill-bar"><div class="skill-progress" style="width: 70%;"></div></div>
+    </section>
+
+    <footer>
+        <p style="color: var(--neon-cyan);">ESTABLISHED_2026 // RUTGERS_XIE_NODE</p>
+        <div style="margin-top: 20px;">
+            <a href="#" style="color: var(--text); margin: 0 15px;">LINKEDIN</a>
+            <a href="#" style="color: var(--text); margin: 0 15px;">GITHUB</a>
+            <a href="#" style="color: var(--text); margin: 0 15px;">EMAIL</a>
+        </div>
+    </footer>
+
+</body>
+</html>
